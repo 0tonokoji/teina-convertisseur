@@ -1,0 +1,75 @@
+{
+  "name": "teina-convertisseur",
+  "version": "1.0.0",
+  "description": "Teina Convertisseur — Convertisseur de fichiers local rapide et élégant (ODT/DOCX vers PDF, HEIC vers JPEG, etc.)",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "test:engines": "node scripts/test-engines.js",
+    "build:win": "electron-builder --win",
+    "release": "node scripts/publish-release.js"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "fast-xml-parser": "^4.5.1",
+    "heic-convert": "^2.1.0",
+    "jszip": "^3.10.1",
+    "mammoth": "^1.8.0",
+    "marked": "^15.0.0",
+    "pdf-lib": "^1.17.1",
+    "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.teina.convertisseur",
+    "productName": "Teina Convertisseur",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "src/main/converters/imageWorker.js",
+      "src/main/converters/formats.js",
+      "node_modules/sharp/**/*",
+      "node_modules/@img/**/*",
+      "node_modules/heic-convert/**/*",
+      "node_modules/libheif-js/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Teina Convertisseur",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "0tonokoji",
+        "repo": "teina-convertisseur"
+      }
+    ]
+  }
+}
