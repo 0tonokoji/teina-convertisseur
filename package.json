@@ -1,6 +1,6 @@
 {
   "name": "teina-convertisseur",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "0tonokoji",
   "description": "Teina Convertisseur — Convertisseur de fichiers local rapide et élégant (ODT/DOCX vers PDF, HEIC vers JPEG, etc.)",
   "main": "src/main/main.js",
@@ -36,14 +36,7 @@
       "assets/**/*",
       "package.json"
     ],
-    "asarUnpack": [
-      "src/main/converters/imageWorker.js",
-      "src/main/converters/formats.js",
-      "node_modules/sharp/**/*",
-      "node_modules/@img/**/*",
-      "node_modules/heic-convert/**/*",
-      "node_modules/libheif-js/**/*"
-    ],
+    "asar": false,
     "win": {
       "signAndEditExecutable": false,
       "target": [
