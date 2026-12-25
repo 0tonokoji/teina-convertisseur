@@ -1,6 +1,7 @@
 {
   "name": "teina-convertisseur",
   "version": "1.0.0",
+  "author": "0tonokoji",
   "description": "Teina Convertisseur — Convertisseur de fichiers local rapide et élégant (ODT/DOCX vers PDF, HEIC vers JPEG, etc.)",
   "main": "src/main/main.js",
   "scripts": {
@@ -44,6 +45,7 @@
       "node_modules/libheif-js/**/*"
     ],
     "win": {
+      "signAndEditExecutable": false,
       "target": [
         {
           "target": "nsis",
@@ -68,7 +70,8 @@
       {
         "provider": "github",
         "owner": "0tonokoji",
-        "repo": "teina-convertisseur"
+        "repo": "teina-convertisseur",
+        "releaseType": "release"
       }
     ]
   }
